@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Kit — Катерина Кочерга</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens: colours sampled from the hero photo (see "Палітра") ===== */
+:root{
+  /* Graphite: wall, floor shadows, black top */
+  --graphite-950:#151416; --graphite-900:#232224; --graphite-800:#2F2E30; --graphite-700:#424244;
+  --graphite-500:#6B696C; --graphite-300:#B5B1AE;
+  /* Ivory: sofa, marble table */
+  --ivory-200:#DAD4D2; --ivory-100:#E1DFDE; --ivory-50:#F1EEEC; --ivory-0:#FAF8F7;
+  /* Burgundy: jacket, berries, throw */
+  --burgundy-900:#330F0E; --burgundy-800:#4C1819; --burgundy-700:#652025; --burgundy-600:#82211F;
+  --burgundy-500:#8B3A36; --burgundy-400:#C96862;
+  /* Blush / rose: skin tones */
+  --blush-200:#EBCCC7; --rose-400:#C3958C; --rose-600:#946F67;
+  /* Copper: hair */
+  --copper-800:#50291F; --copper-700:#62362C; --copper-500:#7D403B; --copper-300:#D4A08A;
+  /* Walnut: floor */
+  --walnut-800:#362E2A; --walnut-700:#413633; --walnut-600:#493E3B;
+  /* Glow: lamp */
+  --glow-100:#FBF1D7; --glow-300:#E8C48F;
+
+  /* Semantic roles */
+  --page:var(--ivory-50); --surface:var(--ivory-0); --border:var(--ivory-200);
+  --text:var(--graphite-900); --text-muted:#5B595C;
+  --action:var(--burgundy-500); --action-hover:var(--burgundy-700);
+  --on-dark:var(--ivory-50); --headline-on-dark:var(--blush-200); --muted-on-dark:var(--graphite-300);
+
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,5vw,24px)}
+
+/* ===== Page chrome ===== */
+.kit-top{position:sticky;top:0;z-index:10;background:rgba(241,238,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.kit-top .wrap{display:flex;gap:20px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+.kit-top b{font-family:var(--display);font-weight:500;font-size:14px;color:var(--burgundy-500)}
+.kit-top a{font-size:14px;text-decoration:none;color:var(--text-muted)}
+.kit-top a:hover{color:var(--action)}
+header.kit-hero{padding:56px 0 24px}
+.eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--text-muted)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.1;margin:8px 0 12px;color:var(--graphite-900);text-wrap:balance}
+.kit-lead{max-width:62ch;color:var(--text-muted);margin:0}
+section.kit{padding:48px 0;border-top:1px solid var(--border)}
+section.kit>.wrap>h2{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.6vw,30px);margin:0 0 6px;color:var(--graphite-900)}
+section.kit>.wrap>p.sub{margin:0 0 28px;color:var(--text-muted);max-width:70ch}
+h3{font-size:15px;font-weight:800;margin:32px 0 12px;color:var(--graphite-900)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px}
+.panel.dark{background:linear-gradient(135deg,var(--graphite-800),var(--graphite-700));border-color:transparent;color:var(--on-dark)}
+.note{font-size:13.5px;color:var(--text-muted)}
+.dark .note{color:var(--muted-on-dark)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+
+/* ===== Palette ===== */
+.palette{display:grid;gap:22px}
+.pal-group h3{margin:0 0 4px}
+.pal-group .src{font-size:13px;color:var(--text-muted);margin:0 0 10px}
+.sw-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit}
+.sw:hover{border-color:var(--graphite-500)}
+.sw i{display:block;height:64px}
+.sw span{display:block;padding:8px 10px 10px;font-size:12.5px;line-height:1.35}
+.sw b{display:block;font-size:13px}
+.sw em{font-style:normal;color:var(--text-muted)}
+.sw .tag{display:inline-block;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;font-weight:800;margin-top:4px;color:var(--olive,#6D724A)}
+.copied{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--graphite-900);color:var(--ivory-50);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.2s}
+.copied.show{opacity:1;transform:translateX(-50%)}
+
+.photo-strip{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:stretch}
+.photo-strip img{width:100%;height:100%;object-fit:cover;border-radius:14px;min-height:200px}
+@media (max-width:760px){.photo-strip{grid-template-columns:1fr}}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+.pair{display:inline-flex;align-items:center;gap:8px}
+.pair i{display:inline-grid;place-items:center;width:46px;height:28px;border-radius:7px;font-style:normal;font-weight:800;font-size:13px;border:1px solid rgba(0,0,0,.12)}
+.badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#E2EBD9;color:#33511F}
+.badge.warn{background:#F6E3D0;color:#7A4513}
+.badge.fail{background:#F4D9D8;color:#7B2220}
+.tablewrap{overflow-x:auto}
+
+/* ===== Type specimens ===== */
+.spec{display:grid;grid-template-columns:150px 1fr;gap:6px 22px;padding:16px 0;border-bottom:1px solid var(--border);align-items:baseline}
+.spec:last-child{border-bottom:0}
+.spec .lbl{font-size:12.5px;color:var(--text-muted)}
+.spec .lbl b{display:block;color:var(--text);font-size:13px}
+@media (max-width:620px){.spec{grid-template-columns:1fr}}
+.t-display{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.15;color:var(--graphite-900)}
+.t-brand{font-family:var(--display);font-weight:500;font-size:17px;color:var(--burgundy-500)}
+.t-hero{font-weight:800;font-size:38px;line-height:1.12;letter-spacing:-.02em}
+.t-h3{font-weight:800;font-size:20px}
+.t-lead{font-size:17px}
+.t-body{font-size:16px}
+.t-small{font-size:14px;color:var(--text-muted)}
+.t-strip{font-size:15px}
+
+/* ===== Components (mirror the live site) ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--body);padding:12px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn--primary{background:var(--action);color:var(--ivory-0)}
+.btn--primary:hover,.btn--primary.is-hover{background:var(--action-hover)}
+.btn--primary:focus-visible,.btn--primary.is-focus{outline:2px solid var(--ivory-50);outline-offset:3px;box-shadow:0 0 0 5px var(--action)}
+.btn--primary[disabled]{background:var(--graphite-300);color:var(--graphite-700);cursor:not-allowed}
+.btn--ghost{background:transparent;color:var(--on-dark);border-color:rgba(246,241,239,.55)}
+.btn--ghost:hover,.btn--ghost.is-hover{background:var(--ivory-50);color:var(--graphite-900);border-color:var(--ivory-50)}
+.btn--light{background:var(--ivory-0);color:var(--graphite-900);border-color:var(--border)}
+.btn--light:hover,.btn--light.is-hover{border-color:var(--graphite-500)}
+.btn--small{padding:9px 16px;font-size:14px}
+.state{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.state small{font-size:12px;color:var(--text-muted)}
+.dark .state small{color:var(--muted-on-dark)}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
+.link{color:var(--action);font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.link:hover{color:var(--burgundy-700)}
+.dark .link{color:var(--glow-300)}
+.dark .link:hover{color:var(--ivory-50)}
+.burger{display:grid;gap:5px;width:44px;height:44px;padding:11px 10px;background:none;border:1px solid var(--border);border-radius:12px;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--graphite-900);border-radius:2px}
+.dark .burger{border-color:rgba(246,241,239,.3)}
+.dark .burger span{background:var(--ivory-50)}
+
+.hdr{display:flex;align-items:center;gap:36px;padding:16px 22px;border-radius:14px;background:linear-gradient(120deg,var(--graphite-800),var(--graphite-700));color:var(--on-dark);font-size:15px;font-weight:500;flex-wrap:wrap}
+.hdr .name{font-family:var(--display);font-weight:500;font-size:16px;color:var(--headline-on-dark);white-space:nowrap}
+.hdr nav{display:flex;gap:26px}
+.hdr nav a{text-decoration:none}
+.hdr nav a:hover{color:var(--glow-300)}
+.hdr .right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.mob{width:300px;max-width:100%;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--graphite-800),#4A494B);color:var(--on-dark)}
+.mob .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.mob .bar .name{font-family:var(--display);font-weight:500;font-size:14px;color:var(--burgundy-400)}
+.mob .menu{background:var(--graphite-800);border-top:1px solid rgba(246,241,239,.14);padding:2px 16px 16px}
+.mob .menu a:not(.btn){display:block;padding:13px 0;border-bottom:1px solid rgba(246,241,239,.14);text-decoration:none;font-size:16px}
+.mob .menu .btn{margin-top:14px}
+
+.hero-mini{position:relative;border-radius:16px;overflow:hidden;background:var(--graphite-800);aspect-ratio:2000/932;color:var(--on-dark)}
+.hero-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-mini .txt{position:absolute;right:46%;top:50%;transform:translateY(-50%)}
+.hero-mini h4{margin:0;font-weight:800;font-size:clamp(11px,2.4vw,24px);line-height:1.12;letter-spacing:-.02em;color:var(--headline-on-dark);white-space:nowrap}
+.hero-mini p{margin:8px 0 0;font-size:clamp(9px,1.15vw,14px);line-height:1.4}
+.strip{background:var(--burgundy-700);color:var(--ivory-50);text-align:center;padding:12px 18px;font-size:15px;line-height:1.7;border-radius:12px}
+
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.stat strong{font-family:var(--display);font-weight:500;font-size:30px;line-height:1.1;color:var(--burgundy-500)}
+.stat span{font-size:14px;line-height:1.5;color:var(--graphite-700)}
+.stat--dark{background:rgba(250,248,247,.06);border-color:rgba(246,241,239,.18)}
+.stat--dark strong{color:var(--glow-300)}
+.stat--dark span{color:var(--muted-on-dark)}
+.case{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.case .shot{aspect-ratio:16/10;background:linear-gradient(135deg,var(--walnut-700),var(--graphite-700));display:grid;place-items:center;color:var(--rose-400);font-size:13px}
+.case .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.case h4{margin:0;font-size:18px;font-weight:800;line-height:1.25}
+.case p{margin:0;color:var(--text-muted);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--ivory-100);color:var(--graphite-700)}
+.chip--accent{background:#F1DAD7;color:var(--burgundy-700)}
+.chip--dark{background:rgba(246,241,239,.12);color:var(--ivory-50)}
+
+.arrows{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.arrows svg{width:56px;height:24px;color:var(--burgundy-500)}
+.dark .arrows svg{color:var(--blush-200)}
+.icon-row{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.icon-row figure{margin:0;display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--text-muted)}
+.icon-row svg{width:28px;height:28px;color:var(--graphite-900)}
+
+.cont{position:relative;height:130px;border:1px dashed var(--graphite-300);border-radius:12px;background:var(--surface);overflow:hidden}
+.cont .page{position:absolute;inset:0;display:grid;grid-template-columns:120fr 1200fr 120fr}
+.cont .m{background:repeating-linear-gradient(135deg,#F1DAD7 0 6px,transparent 6px 12px);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--burgundy-700)}
+.cont .c{display:grid;place-items:center;font-size:13px;color:var(--text-muted)}
+.scale{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.scale div{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--text-muted)}
+.scale i{display:block;background:var(--burgundy-500);border-radius:3px;width:20px}
+.radius{display:flex;gap:18px;flex-wrap:wrap}
+.radius div{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--text-muted)}
+.radius i{display:block;width:84px;height:52px;background:var(--ivory-100);border:1px solid var(--border)}
+.shadow-demo{display:flex;gap:18px;flex-wrap:wrap}
+.shadow-demo div{width:140px;height:70px;border-radius:14px;background:var(--surface);display:grid;place-items:center;font-size:12px;color:var(--text-muted)}
+ul.rules{margin:0;padding-left:18px;display:grid;gap:6px}
+footer.kit-foot{padding:36px 0 64px;border-top:1px solid var(--border);color:var(--text-muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="kit-top"><div class="wrap">
+  <b>UI Kit</b>
+  <a href="#palette">Палітра</a><a href="#roles">Ролі кольорів</a><a href="#contrast">Контраст</a><a href="#type">Типографіка</a>
+  <a href="#buttons">Кнопки</a><a href="#nav">Навігація</a><a href="#blocks">Блоки</a><a href="#cards">Картки</a><a href="#layout">Сітка</a><a href="#rules">Правила</a>
+</div></div>
+
+<header class="kit-hero"><div class="wrap">
+  <div class="eyebrow">Катерина Кочерга · проджект-менеджерка з функціями вебдизайнерки</div>
+  <h1>UI Kit сайту-портфоліо</h1>
+  <p class="kit-lead">Палітра зібрана з кольорів фото на першому екрані: сірої стіни, бордового піджака, мідного волосся, шкіри, білого крісла й тепла лампи. Усі компоненти нижче відповідають тому, що вже є на сайті, і закладають основу для наступних блоків: «Про мене», «Кейси», «Що я шукаю», «Контакти».</p>
+  <p class="note" style="margin-top:10px">Клік на колір копіює його код.</p>
+</div></header>
+
+<!-- ===================== PALETTE ===================== -->
+<section class="kit" id="palette"><div class="wrap">
+  <h2>Палітра з фото</h2>
+  <p class="sub">Позначка «з фото» означає, що колір знято з пікселів знімка (медіана або світла частина ділянки). «Похідний» отримано з нього зміною яскравості, щоб було достатньо контрасту для тексту й поверхонь.</p>
+
+  <div class="photo-strip" style="margin-bottom:26px">
+    <img src="/images/hero.webp" alt="Фото, з якого взято палітру">
+    <div class="panel">
+      <div class="eyebrow">Що де на фото</div>
+      <ul class="rules" style="margin-top:10px">
+        <li><b>Графіт</b>: стіна, тіні, чорний топ. Основа темних поверхонь.</li>
+        <li><b>Слонова кістка</b>: біле крісло й мармуровий столик. Світлі поверхні й текст на темному.</li>
+        <li><b>Бордо</b>: піджак, ягоди, плед. Головний акцент і кнопки.</li>
+        <li><b>Рожево-пудровий</b>: відтінки шкіри. Заголовок на темному.</li>
+        <li><b>Мідь</b>: волосся. Другорядний акцент.</li>
+        <li><b>Горіх</b>: паркет. Темні картки й плашки.</li>
+        <li><b>Тепле сяйво</b>: лампа. Підсвітка при наведенні, цифри на темному.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="palette" id="palette-root"></div>
+</div></section>
+
+<!-- ===================== ROLES ===================== -->
+<section class="kit" id="roles"><div class="wrap">
+  <h2>Ролі кольорів</h2>
+  <p class="sub">Сайт працює у двох режимах: темний перший екран з фото й світлі сторінки далі. Кожному елементу відповідає токен.</p>
+  <div class="grid g2">
+    <div class="panel">
+      <div class="eyebrow">Світлі сторінки</div>
+      <div class="tablewrap"><table>
+        <tr><th>Роль</th><th>Токен</th><th>Колір</th></tr>
+        <tr><td>Фон сторінки</td><td class="mono">--page</td><td><span class="pair"><i style="background:#F1EEEC"></i>#F1EEEC</span></td></tr>
+        <tr><td>Поверхня картки</td><td class="mono">--surface</td><td><span class="pair"><i style="background:#FAF8F7"></i>#FAF8F7</span></td></tr>
+        <tr><td>Межа</td><td class="mono">--border</td><td><span class="pair"><i style="background:#DAD4D2"></i>#DAD4D2</span></td></tr>
+        <tr><td>Текст</td><td class="mono">--text</td><td><span class="pair"><i style="background:#232224"></i>#232224</span></td></tr>
+        <tr><td>Другорядний текст</td><td class="mono">--text-muted</td><td><span class="pair"><i style="background:#5B595C"></i>#5B595C</span></td></tr>
+        <tr><td>Кнопка, акцент</td><td class="mono">--action</td><td><span class="pair"><i style="background:#8B3A36"></i>#8B3A36</span></td></tr>
+        <tr><td>Кнопка при наведенні</td><td class="mono">--action-hover</td><td><span class="pair"><i style="background:#652025"></i>#652025</span></td></tr>
+      </table></div>
+    </div>
+    <div class="panel dark">
+      <div class="eyebrow" style="color:var(--muted-on-dark)">Темний перший екран</div>
+      <div class="tablewrap"><table style="color:inherit">
+        <tr><th style="color:var(--muted-on-dark)">Роль</th><th style="color:var(--muted-on-dark)">Токен</th><th style="color:var(--muted-on-dark)">Колір</th></tr>
+        <tr><td>Фон</td><td class="mono">graphite-800 → 700</td><td><span class="pair"><i style="background:#2F2E30"></i><i style="background:#424244"></i></span></td></tr>
+        <tr><td>Заголовок</td><td class="mono">--headline-on-dark</td><td><span class="pair"><i style="background:#EBCCC7"></i>#EBCCC7</span></td></tr>
+        <tr><td>Основний текст</td><td class="mono">--on-dark</td><td><span class="pair"><i style="background:#F1EEEC"></i>#F1EEEC</span></td></tr>
+        <tr><td>Другорядний текст</td><td class="mono">--muted-on-dark</td><td><span class="pair"><i style="background:#B5B1AE"></i>#B5B1AE</span></td></tr>
+        <tr><td>Підсвітка</td><td class="mono">glow-300</td><td><span class="pair"><i style="background:#E8C48F"></i>#E8C48F</span></td></tr>
+        <tr><td>Нижня смуга</td><td class="mono">burgundy-700</td><td><span class="pair"><i style="background:#652025"></i>#652025</span></td></tr>
+        <tr><td>Кнопка</td><td class="mono">--action</td><td><span class="pair"><i style="background:#8B3A36"></i>#8B3A36</span></td></tr>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== CONTRAST ===================== -->
+<section class="kit" id="contrast"><div class="wrap">
+  <h2>Контраст тексту</h2>
+  <p class="sub">Коефіцієнти WCAG рахуються в браузері. AA потребує 4,5 для звичайного тексту й 3 для великого (від 24 px або 19 px жирного).</p>
+  <div class="panel"><div class="tablewrap"><table id="contrast-table">
+    <tr><th>Пара</th><th>Де використовується</th><th>Контраст</th><th>Оцінка</th></tr>
+  </table></div></div>
+</div></section>
+
+<!-- ===================== TYPE ===================== -->
+<section class="kit" id="type"><div class="wrap">
+  <h2>Типографіка</h2>
+  <p class="sub">Два шрифти. Unbounded для імені й великих заголовків розділів, Manrope для всього іншого. Жирний Manrope 800 читається краще за широкий Unbounded у довгих фразах, тому головний заголовок першого екрана набраний ним.</p>
+  <div class="panel">
+    <div class="spec"><div class="lbl"><b>Display</b>Unbounded 500<br>34 px / 1.15</div><div class="t-display">Роботи та результати</div></div>
+    <div class="spec"><div class="lbl"><b>Ім'я в шапці</b>Unbounded 500<br>15–17 px</div><div class="t-brand">Катерина Кочерга</div></div>
+    <div class="spec"><div class="lbl"><b>Заголовок героя</b>Manrope 800<br>clamp 22–38 px / 1.12<br>letter-spacing −.02em</div><div class="t-hero">Проджект-менеджерка<br>з функціями вебдизайнерки</div></div>
+    <div class="spec"><div class="lbl"><b>H3</b>Manrope 800<br>20 px</div><div class="t-h3">Prodigi: інтернет-магазин з нуля</div></div>
+    <div class="spec"><div class="lbl"><b>Підзаголовок</b>Manrope 400<br>17 px / 1.45</div><div class="t-lead">Веду сайти від ідеї до запуску й сама створюю дизайн</div></div>
+    <div class="spec"><div class="lbl"><b>Основний</b>Manrope 400<br>16 px / 1.55</div><div class="t-body">Координувала фронтенд, SEO, графічного дизайнера й відеокоманду, щоб макет став готовим продуктом.</div></div>
+    <div class="spec"><div class="lbl"><b>Смуга компетенцій</b>Manrope 400<br>15 px / 1.7</div><div class="t-strip">вебдизайн · управління проєктами · керування командою з 5 людей</div></div>
+    <div class="spec"><div class="lbl"><b>Дрібний</b>Manrope 400<br>14 px</div><div class="t-small">Джерело: GA4 і Google Search Console, 2026</div></div>
+  </div>
+</div></section>
+
+<!-- ===================== BUTTONS ===================== -->
+<section class="kit" id="buttons"><div class="wrap">
+  <h2>Кнопки й посилання</h2>
+  <p class="sub">Одна основна дія на екран: «Написати в Telegram». Форми зворотного зв'язку на сайті немає.</p>
+  <div class="grid g2">
+    <div class="panel">
+      <div class="eyebrow">На світлому фоні</div>
+      <div class="row" style="margin-top:16px">
+        <div class="state"><a class="btn btn--primary" href="#buttons">Написати в Telegram</a><small>default</small></div>
+        <div class="state"><a class="btn btn--primary is-hover" href="#buttons">Написати в Telegram</a><small>hover</small></div>
+        <div class="state"><a class="btn btn--primary is-focus" href="#buttons">Написати в Telegram</a><small>focus</small></div>
+        <div class="state"><button class="btn btn--primary" disabled>Недоступно</button><small>disabled</small></div>
+      </div>
+      <div class="row" style="margin-top:24px">
+        <div class="state"><a class="btn btn--light" href="#buttons">Усі роботи</a><small>secondary</small></div>
+        <div class="state"><a class="btn btn--primary btn--small" href="#buttons">Telegram</a><small>small</small></div>
+        <div class="state"><a class="link" href="#buttons">Дивитись кейс</a><small>text link</small></div>
+      </div>
+    </div>
+    <div class="panel dark">
+      <div class="eyebrow" style="color:var(--muted-on-dark)">На темному фоні</div>
+      <div class="row" style="margin-top:16px">
+        <div class="state"><a class="btn btn--primary" href="#buttons">Написати в Telegram</a><small>default</small></div>
+        <div class="state"><a class="btn btn--primary is-hover" href="#buttons">Написати в Telegram</a><small>hover</small></div>
+      </div>
+      <div class="row" style="margin-top:24px">
+        <div class="state"><a class="btn btn--ghost" href="#buttons">Про мене</a><small>ghost</small></div>
+        <div class="state"><a class="btn btn--ghost is-hover" href="#buttons">Про мене</a><small>ghost hover</small></div>
+        <div class="state"><a class="link" href="#buttons">Дивитись кейс</a><small>text link</small></div>
+        <div class="state"><button class="burger" aria-label="Меню"><span></span><span></span><span></span></button><small>burger</small></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== NAV ===================== -->
+<section class="kit" id="nav"><div class="wrap">
+  <h2>Навігація</h2>
+  <p class="sub">Шапка лежить прямо на фото, без окремої плашки. Ім'я зліва, меню одразу за ним, контакти праворуч. На мобільній шапка зліва ім'я, справа бургер, меню відкривається темною панеллю.</p>
+  <h3 style="margin-top:0">Десктоп</h3>
+  <div class="hdr">
+    <span class="name">Катерина Кочерга</span>
+    <nav><a href="#nav">Про мене</a><a href="#nav">Кейси</a><a href="#nav">Що я шукаю</a><a href="#nav">Контакти</a></nav>
+    <div class="right"><span>066 780 03 79</span><a class="btn btn--primary btn--small" href="#nav">Написати в Telegram</a></div>
+  </div>
+  <h3>Мобільна</h3>
+  <div class="row" style="align-items:flex-start;gap:28px">
+    <div class="state"><div class="mob"><div class="bar"><span class="name">Катерина Кочерга</span><button class="burger" aria-label="Меню"><span></span><span></span><span></span></button></div><div style="height:46px"></div></div><small>закрите</small></div>
+    <div class="state"><div class="mob"><div class="bar"><span class="name">Катерина Кочерга</span><button class="burger" aria-label="Меню"><span></span><span></span><span></span></button></div><div class="menu"><a href="#nav">Про мене</a><a href="#nav">Кейси</a><a href="#nav">Що я шукаю</a><a href="#nav">Контакти</a><a class="btn btn--primary btn--small" href="#nav">Написати в Telegram</a></div></div><small>відкрите</small></div>
+  </div>
+</div></section>
+
+<!-- ===================== BLOCKS ===================== -->
+<section class="kit" id="blocks"><div class="wrap">
+  <h2>Перший екран і смуга компетенцій</h2>
+  <p class="sub">Фото на всю ширину без обрізання, текст на порожній стіні між лампою та героїнею, під фото бордова смуга.</p>
+  <div class="hero-mini">
+    <img src="/images/hero.webp" alt="">
+    <div class="txt"><h4>Проджект-менеджерка<br>з функціями вебдизайнерки</h4><p>Веду сайти від ідеї до запуску й сама<br>створюю дизайн</p></div>
+  </div>
+  <div class="strip" style="margin-top:12px">вебдизайн · управління проєктами · керування командою з 5 людей · складання кошторисів · таймінг · звітність · підтверджені результати</div>
+
+  <h3>Стрілки й іконки</h3>
+  <div class="grid g2">
+    <div class="panel">
+      <div class="arrows">
+        <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h58M48 3l12 9-12 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 44 44" aria-hidden="true" style="width:36px;height:36px"><path d="M3 6h20a9 9 0 0 1 9 9v21M25 29l7 8 7-8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="note" style="margin-top:10px">Горизонтальна стрілка для рядка «Дизайн → Команда → Запуск», кутова для мобільної версії.</p>
+    </div>
+    <div class="panel">
+      <div class="icon-row">
+        <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.5L11 20l3-4.5L19 19z"/></svg>Telegram</figure>
+        <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Телефон</figure>
+        <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</figure>
+        <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню</figure>
+        <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Закрити</figure>
+        <figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>Зовнішнє</figure>
+      </div>
+      <p class="note" style="margin-top:12px">Лінійні іконки, товщина 1,8 px, заокруглені кінці. Колір успадковується від тексту.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== CARDS ===================== -->
+<section class="kit" id="cards"><div class="wrap">
+  <h2>Картки</h2>
+  <p class="sub">Для блоків «Кейси» та «Результати». Цифри тільки підтверджені: з GA4 і Google Search Console.</p>
+  <div class="grid g3">
+    <div class="stat"><strong>×9</strong><span>сеансів за три місяці: 43 у серпні, 406 у жовтні</span></div>
+    <div class="stat"><strong>1-ше місце</strong><span>у Google за запитами «cambium epmp купити» і «cambium epmp україна»</span></div>
+    <div class="stat"><strong>99 / 100</strong><span>швидкість на комп'ютері, PageSpeed Insights</span></div>
+  </div>
+  <div class="panel dark" style="margin-top:14px">
+    <div class="eyebrow" style="color:var(--muted-on-dark)">Статистика на темному</div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="stat stat--dark"><strong>1,3% → 1,8%</strong><span>частка кліків у Google: вересень проти жовтня</span></div>
+      <div class="stat stat--dark"><strong>14 → 11</strong><span>середня позиція в українській видачі</span></div>
+      <div class="stat stat--dark"><strong>+1 клієнт</strong><span>сам звернувся до менеджера через сторінку рішення</span></div>
+    </div>
+  </div>
+
+  <h3>Картка роботи</h3>
+  <div class="grid g3">
+    <article class="case"><div class="shot">скріншот сайту</div><div class="body"><div class="chips"><span class="chip chip--accent">Проджект-менеджмент</span><span class="chip">Вебдизайн</span></div><h4>Winncom: сайт, який 4 роки не могли оновити</h4><p>Оновили за пів року, тоді як попередня команда не впоралась за 8 місяців.</p><a class="link" href="#cards" style="align-self:flex-start">Дивитись кейс</a></div></article>
+    <article class="case"><div class="shot">скріншот сайту</div><div class="body"><div class="chips"><span class="chip chip--accent">Дизайн з нуля</span><span class="chip">E-commerce</span></div><h4>Prodigi: інтернет-магазин системного обладнання</h4><p>Запущено в серпні 2026, у жовтні вже 10 замовлень.</p><a class="link" href="#cards" style="align-self:flex-start">Дивитись кейс</a></div></article>
+    <article class="case"><div class="shot">екрани застосунку</div><div class="body"><div class="chips"><span class="chip chip--accent">UX/UI</span><span class="chip">Курсова GoIT</span></div><h4>Eventure: застосунок для культурних подій</h4><p>Від задуму до UI, оцінка ментора: «Відмінно, все прийнято».</p><a class="link" href="#cards" style="align-self:flex-start">Дивитись кейс</a></div></article>
+  </div>
+
+  <h3>Теги</h3>
+  <div class="row"><div class="chips"><span class="chip">Нейтральний</span><span class="chip chip--accent">Акцентний</span></div><div class="chips panel dark" style="padding:10px 14px"><span class="chip chip--dark">На темному</span></div></div>
+</div></section>
+
+<!-- ===================== LAYOUT ===================== -->
+<section class="kit" id="layout"><div class="wrap">
+  <h2>Сітка, відступи, форма</h2>
+  <p class="sub">Контейнер 1200 px по центру. На екрані 1440 px бічні відступи по 120 px, на вужчих не менше 24 px. Фото першого екрана лишається на всю ширину як фон, відступи діють на текст і шапку.</p>
+  <div class="cont"><div class="page"><div class="m">120</div><div class="c">контейнер 1200 px</div><div class="m">120</div></div></div>
+  <p class="note" style="margin-top:8px">Фрейм 1440 px.</p>
+
+  <div class="grid g2" style="margin-top:22px">
+    <div class="panel">
+      <div class="eyebrow">Відступи, px</div>
+      <div class="scale" style="margin-top:14px">
+        <div><i style="height:4px"></i>4</div><div><i style="height:8px"></i>8</div><div><i style="height:12px"></i>12</div><div><i style="height:16px"></i>16</div>
+        <div><i style="height:24px"></i>24</div><div><i style="height:32px"></i>32</div><div><i style="height:48px"></i>48</div><div><i style="height:64px"></i>64</div><div><i style="height:96px"></i>96</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">Заокруглення</div>
+      <div class="radius" style="margin-top:14px">
+        <div><i style="border-radius:8px"></i>8 · поля</div><div><i style="border-radius:12px"></i>12 · смуга, мітки</div><div><i style="border-radius:16px"></i>16 · картки</div><div><i style="border-radius:999px"></i>999 · кнопки, теги</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="panel">
+      <div class="eyebrow">Тіні</div>
+      <div class="shadow-demo" style="margin-top:14px;padding:18px;background:var(--ivory-50);border-radius:12px">
+        <div style="box-shadow:0 1px 2px rgba(35,34,36,.08)">sm · межа картки</div>
+        <div style="box-shadow:0 8px 24px rgba(35,34,36,.14)">md · hover картки</div>
+        <div style="box-shadow:0 18px 40px rgba(35,34,36,.24)">lg · плаваючі блоки</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">Точки зламу й рух</div>
+      <ul class="rules" style="margin-top:12px">
+        <li><b>≤ 820 px</b>: мобільна шапка з бургером, заголовок над фото.</li>
+        <li><b>821–1100 px</b>: у шапці ховається телефон.</li>
+        <li><b>&gt; 2000 px</b>: фото не розтягується, боки заливає сірий.</li>
+        <li><b>Рух</b>: 200 мс, ease. Для <code>prefers-reduced-motion</code> без анімацій.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== RULES ===================== -->
+<section class="kit" id="rules"><div class="wrap">
+  <h2>Правила використання</h2>
+  <div class="grid g3">
+    <div class="panel"><div class="eyebrow">Колір</div><ul class="rules" style="margin-top:10px"><li>Бордо тільки для дій і акцентів, не для великих площин, крім нижньої смуги.</li><li>Заголовки на темному пудрові, основний текст кремовий.</li><li>Підсвітка золотим лише для станів наведення й цифр на темному.</li></ul></div>
+    <div class="panel"><div class="eyebrow">Текст</div><ul class="rules" style="margin-top:10px"><li>Заголовок героя набирати в два рядки, без переносу всередині рядка.</li><li>Підзаголовок звичайного накреслення, без крапки в кінці.</li><li>Компетенції через « · », малими літерами.</li></ul></div>
+    <div class="panel"><div class="eyebrow">Доступність</div><ul class="rules" style="margin-top:10px"><li>Контраст тексту не нижче 4,5 для звичайного й 3 для великого.</li><li>Фокус завжди видимий: кільце 2 px з відступом 3 px.</li><li>Меню на мобільній закривається по Esc і по натиску на пункт.</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="kit-foot"><div class="wrap">UI Kit сайту kateryna-kocherha · палітра зі знімка в <code>public/images/hero.webp</code> · локальна сторінка, у публічний сайт не потрапляє.</div></footer>
+
+<div class="copied" id="copied" role="status">Скопійовано</div>
+
+<script>
+// ---------- Palette ----------
+const PALETTE = [
+  { name:'Графіт', src:'Стіна, підлога в тіні, чорний топ', items:[
+    ['graphite-950','#151416','derived'],['graphite-900','#232224','derived'],['graphite-800','#2F2E30','derived'],
+    ['graphite-700','#424244','photo'],['graphite-500','#6B696C','derived'],['graphite-300','#B5B1AE','photo'] ]},
+  { name:'Слонова кістка', src:'Біле крісло та мармуровий столик', items:[
+    ['ivory-200','#DAD4D2','derived'],['ivory-100','#E1DFDE','photo'],['ivory-50','#F1EEEC','photo'],['ivory-0','#FAF8F7','derived'] ]},
+  { name:'Бордо', src:'Піджак, ягоди, плед', items:[
+    ['burgundy-900','#330F0E','photo'],['burgundy-800','#4C1819','photo'],['burgundy-700','#652025','photo'],
+    ['burgundy-600','#82211F','photo'],['burgundy-500','#8B3A36','derived'],['burgundy-400','#C96862','derived'] ]},
+  { name:'Рожево-пудровий', src:'Відтінки шкіри', items:[
+    ['blush-200','#EBCCC7','photo'],['rose-400','#C3958C','photo'],['rose-600','#946F67','photo'] ]},
+  { name:'Мідь', src:'Волосся', items:[
+    ['copper-800','#50291F','photo'],['copper-700','#62362C','photo'],['copper-500','#7D403B','photo'],['copper-300','#D4A08A','derived'] ]},
+  { name:'Горіх', src:'Підлога', items:[
+    ['walnut-800','#362E2A','photo'],['walnut-700','#413633','photo'],['walnut-600','#493E3B','photo'] ]},
+  { name:'Тепле сяйво', src:'Лампа', items:[
+    ['glow-100','#FBF1D7','photo'],['glow-300','#E8C48F','derived'] ]},
+];
+const root = document.getElementById('palette-root');
+const toast = document.getElementById('copied');
+let toastTimer;
+function copy(text){
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(()=>{}).finally(()=>{
+    toast.textContent = 'Скопійовано ' + text; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>toast.classList.remove('show'), 1400);
+  });
+}
+PALETTE.forEach(g=>{
+  const wrap = document.createElement('div'); wrap.className='pal-group';
+  wrap.innerHTML = `<h3>${g.name}</h3><p class="src">${g.src}</p>`;
+  const row = document.createElement('div'); row.className='sw-row';
+  g.items.forEach(([n,hex,kind])=>{
+    const b = document.createElement('button'); b.className='sw'; b.type='button'; b.setAttribute('aria-label',`${n} ${hex}`);
+    b.innerHTML = `<i style="background:${hex}"></i><span><b>${n}</b><em>${hex}</em><br><span class="tag" style="padding:0;color:${kind==='photo'?'#4F6B2E':'#7A5A2E'}">${kind==='photo'?'з фото':'похідний'}</span></span>`;
+    b.addEventListener('click',()=>copy(hex)); row.appendChild(b);
+  });
+  wrap.appendChild(row); root.appendChild(wrap);
+});
+
+// ---------- Contrast ----------
+function lin(c){ c/=255; return c<=0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055,2.4); }
+function lum(hex){ const n=parseInt(hex.slice(1),16); return 0.2126*lin(n>>16&255)+0.7152*lin(n>>8&255)+0.0722*lin(n&255); }
+function ratio(a,b){ const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m); return (x+0.05)/(y+0.05); }
+const PAIRS = [
+  ['#232224','#F1EEEC','Основний текст на сторінці', 'normal'],
+  ['#5B595C','#F1EEEC','Другорядний текст', 'normal'],
+  ['#FAF8F7','#8B3A36','Текст кнопки на акценті', 'normal'],
+  ['#8B3A36','#FAF8F7','Цифри в картках, посилання', 'large'],
+  ['#EBCCC7','#2F2E30','Заголовок на темному (верх)', 'large'],
+  ['#EBCCC7','#424244','Заголовок на темному (низ)', 'large'],
+  ['#F1EEEC','#424244','Підзаголовок на темному', 'normal'],
+  ['#B5B1AE','#2F2E30','Другорядний текст на темному', 'normal'],
+  ['#F1EEEC','#652025','Текст смуги компетенцій', 'normal'],
+  ['#E8C48F','#2F2E30','Підсвітка на темному', 'normal'],
+  ['#C96862','#2F2E30','Ім\'я в мобільній шапці', 'large'],
+];
+const tbl = document.getElementById('contrast-table');
+PAIRS.forEach(([fg,bg,where,size])=>{
+  const r = ratio(fg,bg); const need = size==='large'?3:4.5;
+  let cls='', label='AA';
+  if (r>=7) { label='AAA'; } else if (r>=need) { label = size==='large' && r<4.5 ? 'AA, великий текст' : 'AA'; }
+  else { cls = r>=need-0.5 ? 'warn':'fail'; label = 'нижче норми'; }
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><span class="pair"><i style="background:${bg};color:${fg}">Аа</i>${fg} на ${bg}</span></td><td>${where}</td><td><b>${r.toFixed(2)}</b></td><td><span class="badge ${cls}">${label}</span></td>`;
+  tbl.appendChild(tr);
+});
+</script>
+</body>
+</html>
